@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { createApp } from '../src/app.js';
+
+let server;
+let baseUrl;
+
+before(async () => {
+  server = createApp().listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  baseUrl = `http://localhost:${server.address().port}`;
+});
+
+after(() => server.close());
+
+async function post(path, body = {}) {
+  const res = await fetch(baseUrl + path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return { status: res.status, body: await res.json() };
+}
+
+test('charges an approved card', async () => {
+  const res = await post('/api/payments/charge', { amount: 4900, cardToken: 'tok_ok' });
+  assert.equal(res.status, 201);
+  assert.equal(res.body.status, 'paid');
+});
+
+test('answers 402 when the bank declines the card', async () => {
+  const res = await post('/api/payments/charge', { amount: 4900, cardToken: 'tok_insufficient_funds' });
+  assert.equal(res.status, 402);
+  assert.equal(res.body.code, 'card_declined');
+});
+
+test('renews a subscription on its billing day', async () => {
+  const res = await post('/api/subscriptions/sub_1/renew');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.renewsOn, '2027-02-15');
+});
+
+test('issues an invoice to the billing owner', async () => {
+  const res = await post('/api/workspaces/ws_1/invoices');
+  assert.equal(res.status, 201);
+  assert.deepEqual(res.body.billedTo, { name: 'Olena', email: 'olena@example.com' });
+  assert.equal(res.body.amount, 1200);
+});
