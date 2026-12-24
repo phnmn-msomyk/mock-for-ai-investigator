@@ -16,8 +16,8 @@ export function createStore() {
     ),
     subscriptions: new Map(
       [
-        { id: 'sub_1', workspaceId: 'ws_1', billingDay: 15, renewsOn: '2027-01-15' },
-        { id: 'sub_2', workspaceId: 'ws_2', billingDay: 31, renewsOn: '2027-01-31' },
+        { id: 'sub_1', workspaceId: 'ws_1', status: 'active', billingDay: 15, renewsOn: '2027-01-15' },
+        { id: 'sub_2', workspaceId: 'ws_2', status: 'active', billingDay: 31, renewsOn: '2027-01-31' },
       ].map((s) => [s.id, s]),
     ),
     payments: new Map(),

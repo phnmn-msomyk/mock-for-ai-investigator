@@ -26,6 +26,12 @@ export class RefundTooHighError extends AppError {
   }
 }
 
+export class SubscriptionPausedError extends AppError {
+  constructor() {
+    super(409, 'subscription_paused', 'The subscription is paused');
+  }
+}
+
 export class PaymentDeclinedError extends AppError {
   constructor(reason) {
     super(402, 'card_declined', `Card declined by the issuing bank: ${reason}`);

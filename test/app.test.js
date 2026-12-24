@@ -84,3 +84,16 @@ test('gives the volume discount from 10 members', () => {
   assert.equal(findTier(10).percent, 10);
   assert.equal(findTier(50).percent, 20);
 });
+
+test('does not renew a paused subscription', async () => {
+  const paused = await post('/api/subscriptions/sub_1/pause');
+  assert.equal(paused.body.status, 'paused');
+  assert.equal(paused.body.renewsOn, null);
+
+  const renewal = await post('/api/subscriptions/sub_1/renew');
+  assert.equal(renewal.status, 409);
+  assert.equal(renewal.body.code, 'subscription_paused');
+
+  const resumed = await post('/api/subscriptions/sub_1/resume');
+  assert.equal(resumed.body.status, 'active');
+});
