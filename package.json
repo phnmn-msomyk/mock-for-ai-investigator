@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node --import ./src/instrument.js src/server.js",
+    "start": "node --env-file-if-exists=.env --import ./src/instrument.js src/server.js",
     "test": "node --test",
     "trigger": "bash scripts/trigger.sh"
   },
