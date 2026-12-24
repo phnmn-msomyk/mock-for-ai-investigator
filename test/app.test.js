@@ -98,3 +98,11 @@ test('does not renew a paused subscription', async () => {
   const resumed = await post('/api/subscriptions/sub_1/resume');
   assert.equal(resumed.body.status, 'active');
 });
+
+test('takes a service credit off the next invoice, once', () => {
+  const store = createStore();
+  issueInvoice(store, 'ws_1');
+  store.workspaces.get('ws_1').creditPercent = 25;
+  assert.equal(issueInvoice(store, 'ws_1').amount, 900);
+  assert.equal(issueInvoice(store, 'ws_1').amount, 1200);
+});

@@ -1,4 +1,5 @@
 import { NotFoundError } from '../errors.js';
+import { serviceCredit } from './service-credit.js';
 import { taxFor } from './tax.js';
 import { findTier } from './volume-discount.js';
 
@@ -15,7 +16,8 @@ export function issueInvoice(store, workspaceId) {
   const owner = findActiveUser(store, workspace.billingOwnerId);
   const seats = workspace.memberIds.filter((id) => findActiveUser(store, id)).length;
   const { percent } = findTier(seats);
-  const amount = Math.round((seats * workspace.seatPrice * (100 - percent)) / 100);
+  const price = Math.round((seats * workspace.seatPrice * (100 - percent)) / 100);
+  const amount = price - serviceCredit(store, workspace);
   const invoice = {
     id: `inv_${store.invoices.length + 1}`,
     workspaceId,
@@ -24,5 +26,6 @@ export function issueInvoice(store, workspaceId) {
     tax: taxFor(workspace.country, amount),
   };
   store.invoices.push(invoice);
+  workspace.creditPercent = 0;
   return invoice;
 }

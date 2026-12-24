@@ -10,6 +10,11 @@
 4. The volume discount is 10% for workspaces with 10 or more active members, and 20% for 50 or more.
 5. An invoice shows the tax of the workspace's country as a separate amount: Germany (`DE`) 19%, France (`FR`) 20%, Poland (`PL`) 23%, Spain (`ES`) 21%.
 
+## Service credits
+
+- After downtime, support can give a workspace a credit of 1% to 25% of its previous invoice. It is taken off the next invoice, once.
+- A credit is rounded down to a whole cent.
+
 ## Workspace country
 
 - Every workspace has a country, entered by the admin who creates the workspace. Only the countries of rule 5 are accepted.
