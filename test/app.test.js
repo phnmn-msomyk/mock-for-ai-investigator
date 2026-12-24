@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { createApp } from '../src/app.js';
 import { issueInvoice } from '../src/invoices/invoices.service.js';
+import { findTier } from '../src/invoices/volume-discount.js';
 import { createStore } from '../src/store.js';
 
 let server;
@@ -69,4 +70,17 @@ test('gives a volume discount to a large workspace', () => {
   for (const id of memberIds) store.users.set(id, { id, name: id, email: `${id}@example.com`, active: true });
   store.workspaces.set('ws_3', { id: 'ws_3', name: 'Fabrikam', billingOwnerId: 'usr_200', memberIds, seatPrice: 1200 });
   assert.equal(issueInvoice(store, 'ws_3').amount, 12960);
+});
+
+test('refunds a payment in full', async () => {
+  const { body: payment } = await post('/api/payments/charge', { amount: 4900, cardToken: 'tok_ok' });
+  const res = await post(`/api/payments/${payment.id}/refunds`, { amount: 4900 });
+  assert.equal(res.status, 201);
+  assert.equal(res.body.refundedTotal, 4900);
+});
+
+test('gives the volume discount from 10 members', () => {
+  assert.equal(findTier(9).percent, 0);
+  assert.equal(findTier(10).percent, 10);
+  assert.equal(findTier(50).percent, 20);
 });

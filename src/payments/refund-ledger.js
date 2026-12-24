@@ -5,7 +5,7 @@ export function refundedTotal(payment) {
 /** Adds a refund to the payment. The ledger never holds more refunds than the payment covers. */
 export function recordRefund(payment, amount) {
   const total = refundedTotal(payment) + amount;
-  if (total >= payment.amount) {
+  if (total > payment.amount) {
     throw new Error(`Refund ledger out of balance: ${total} refunded of ${payment.amount} paid`);
   }
 

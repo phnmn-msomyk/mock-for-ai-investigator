@@ -1,7 +1,7 @@
 /** Discount in percent by number of active members. */
 const TIERS = [
-  { from: 1, to: 9, percent: 0 },
-  { from: 11, to: 49, percent: 10 },
+  { from: 0, to: 9, percent: 0 },
+  { from: 10, to: 49, percent: 10 },
   { from: 50, to: Infinity, percent: 20 },
 ];
 
