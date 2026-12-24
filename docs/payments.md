@@ -9,6 +9,7 @@
 3. When the bank declines a card, the service raises `PaymentDeclinedError` and answers `402` with the code `card_declined`. No money is taken.
 4. The customer sees that the card was declined and can try again with another card.
 5. Declines are reported to Sentry together with other payment errors.
+6. We wait two seconds for the card processor. Without an answer nobody knows whether money was taken, so the service answers `503` with the code `payment_unconfirmed`, and the customer is asked not to pay again until support has checked the payment.
 
 ## Refunds
 
