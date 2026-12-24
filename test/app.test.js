@@ -34,6 +34,20 @@ test('answers 402 when the bank declines the card', async () => {
   assert.equal(res.body.code, 'card_declined');
 });
 
+test('refunds a part of a payment', async () => {
+  const { body: payment } = await post('/api/payments/charge', { amount: 4900, cardToken: 'tok_ok' });
+  const res = await post(`/api/payments/${payment.id}/refunds`, { amount: 1500 });
+  assert.equal(res.status, 201);
+  assert.equal(res.body.refundedTotal, 1500);
+});
+
+test('answers 422 when the refund is higher than the payment', async () => {
+  const { body: payment } = await post('/api/payments/charge', { amount: 4900, cardToken: 'tok_ok' });
+  const res = await post(`/api/payments/${payment.id}/refunds`, { amount: 5000 });
+  assert.equal(res.status, 422);
+  assert.equal(res.body.code, 'refund_too_high');
+});
+
 test('renews a subscription on its billing day', async () => {
   const res = await post('/api/subscriptions/sub_1/renew');
   assert.equal(res.status, 200);

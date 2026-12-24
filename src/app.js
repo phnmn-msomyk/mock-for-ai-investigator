@@ -18,7 +18,7 @@ export function createApp(store = createStore()) {
   });
 
   app.get('/health', (_req, res) => res.json({ status: 'ok' }));
-  app.use('/api/payments', paymentsRouter());
+  app.use('/api/payments', paymentsRouter(store));
   app.use('/api/subscriptions', subscriptionsRouter(store));
   app.use('/api/workspaces', invoicesRouter(store));
 

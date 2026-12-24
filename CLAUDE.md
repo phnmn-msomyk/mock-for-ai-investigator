@@ -9,6 +9,7 @@ The documents in `docs/` are the source of truth for intended behavior. Read the
 | Flow | Endpoint | Rules | Code |
 | --- | --- | --- | --- |
 | Card payment | `POST /api/payments/charge` | [docs/payments.md](docs/payments.md) | `src/payments/` |
+| Refund | `POST /api/payments/:id/refunds` | [docs/payments.md](docs/payments.md) | `src/payments/` |
 | Subscription renewal | `POST /api/subscriptions/:id/renew` | [docs/subscriptions.md](docs/subscriptions.md) | `src/subscriptions/` |
 | Workspace invoice | `POST /api/workspaces/:id/invoices` | [docs/invoices.md](docs/invoices.md) | `src/invoices/` |
 

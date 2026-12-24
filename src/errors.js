@@ -20,6 +20,12 @@ export class ValidationError extends AppError {
   }
 }
 
+export class RefundTooHighError extends AppError {
+  constructor(refundable) {
+    super(422, 'refund_too_high', `At most ${refundable} cents can be refunded`);
+  }
+}
+
 export class PaymentDeclinedError extends AppError {
   constructor(reason) {
     super(402, 'card_declined', `Card declined by the issuing bank: ${reason}`);

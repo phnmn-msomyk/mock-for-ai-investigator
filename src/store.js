@@ -20,6 +20,7 @@ export function createStore() {
         { id: 'sub_2', workspaceId: 'ws_2', billingDay: 31, renewsOn: '2027-01-31' },
       ].map((s) => [s.id, s]),
     ),
+    payments: new Map(),
     invoices: [],
   };
 }
