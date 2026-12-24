@@ -1,4 +1,5 @@
 import { NotFoundError } from '../errors.js';
+import { findTier } from './volume-discount.js';
 
 function findActiveUser(store, id) {
   const user = store.users.get(id);
@@ -12,11 +13,12 @@ export function issueInvoice(store, workspaceId) {
 
   const owner = findActiveUser(store, workspace.billingOwnerId);
   const seats = workspace.memberIds.filter((id) => findActiveUser(store, id)).length;
+  const { percent } = findTier(seats);
   const invoice = {
     id: `inv_${store.invoices.length + 1}`,
     workspaceId,
     billedTo: { name: owner.name, email: owner.email },
-    amount: seats * workspace.seatPrice,
+    amount: Math.round((seats * workspace.seatPrice * (100 - percent)) / 100),
   };
   store.invoices.push(invoice);
   return invoice;
