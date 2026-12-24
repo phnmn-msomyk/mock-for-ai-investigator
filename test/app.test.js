@@ -106,3 +106,9 @@ test('takes a service credit off the next invoice, once', () => {
   assert.equal(issueInvoice(store, 'ws_1').amount, 900);
   assert.equal(issueInvoice(store, 'ws_1').amount, 1200);
 });
+
+test('adds a late fee for overdue invoices', () => {
+  const store = createStore();
+  store.workspaces.get('ws_1').overdueAmount = 1230;
+  assert.equal(issueInvoice(store, 'ws_1').amount, 1219);
+});
