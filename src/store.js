@@ -10,8 +10,8 @@ export function createStore() {
     ),
     workspaces: new Map(
       [
-        { id: 'ws_1', name: 'Northwind', billingOwnerId: 'usr_101', memberIds: ['usr_101'], seatPrice: 1200 },
-        { id: 'ws_2', name: 'Contoso', billingOwnerId: 'usr_102', memberIds: ['usr_102', 'usr_103'], seatPrice: 1200 },
+        { id: 'ws_1', name: 'Northwind', country: 'PL', billingOwnerId: 'usr_101', memberIds: ['usr_101'], seatPrice: 1200 },
+        { id: 'ws_2', name: 'Contoso', country: 'DE', billingOwnerId: 'usr_102', memberIds: ['usr_102', 'usr_103'], seatPrice: 1200 },
       ].map((w) => [w.id, w]),
     ),
     subscriptions: new Map(

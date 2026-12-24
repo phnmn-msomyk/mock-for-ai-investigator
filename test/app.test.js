@@ -62,13 +62,14 @@ test('issues an invoice to the billing owner', async () => {
   assert.equal(res.status, 201);
   assert.deepEqual(res.body.billedTo, { name: 'Olena', email: 'olena@example.com' });
   assert.equal(res.body.amount, 1200);
+  assert.deepEqual(res.body.tax, { name: 'VAT', amount: 276 });
 });
 
 test('gives a volume discount to a large workspace', () => {
   const store = createStore();
   const memberIds = Array.from({ length: 12 }, (_, i) => `usr_${200 + i}`);
   for (const id of memberIds) store.users.set(id, { id, name: id, email: `${id}@example.com`, active: true });
-  store.workspaces.set('ws_3', { id: 'ws_3', name: 'Fabrikam', billingOwnerId: 'usr_200', memberIds, seatPrice: 1200 });
+  store.workspaces.set('ws_3', { id: 'ws_3', name: 'Fabrikam', country: 'DE', billingOwnerId: 'usr_200', memberIds, seatPrice: 1200 });
   assert.equal(issueInvoice(store, 'ws_3').amount, 12960);
 });
 
